@@ -1,0 +1,363 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    background: #030303;
+    align-items: center;
+    justify-content: center;
+}
+
+.list-container{
+    /* background: linear-gradient(255deg, #b91919, #210db4); */
+    background: #202020;
+    box-shadow: 0 0 10px white;
+    display: flex;
+    border-radius: 30px;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    padding: 100px 150px;
+    margin: 120px 150px;
+}
+
+
+
+@property  --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* True Border */
+.animate-border::after, .animate-border::before{
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    border-radius: 30px;
+    background-image: conic-gradient(from var(--angle), transparent 70%, #00ff00);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 3px;
+    animation: 5s spin linear infinite;
+}
+@keyframes spin {
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+.animate-border::before{
+    filter: blur(1.5rem);
+    opacity: 0.7;
+}
+
+/* FALSE BORDER */
+
+.false-border::after, .false-border::before{
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    border-radius: 30px;
+    background-image: conic-gradient(from var(--angle), transparent 70%, #ff0000);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 3px;
+    animation: 5s spin linear infinite;
+}
+@keyframes spin {
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+
+.false-border::before{
+    filter: blur(1.5rem);
+    opacity: 0.7;
+}
+
+
+
+h1{
+    color: white;
+    font-family: "Archivo Black";
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+span{
+    color: aqua;
+}
+
+
+input{
+    padding: 20px 100px;
+    outline: none;
+    border: none;
+    text-align: center;
+    border-radius: 50px;
+    margin-bottom: 30px;
+}
+
+#searchBtn{
+    padding: 15px 50px;
+    border: none;
+    font-family: "Bricolage Grotesque";
+    font-weight: 600;
+    font-size: 17px;
+    color: #221e42;
+    background-color: aqua;
+    border-radius: 15px;
+    transition: border 0.5s ease-in-out, background-color 0.4s ease-in-out, color 0.5s ease-in-out;
+}
+
+#searchBtn:hover{
+    background-color: transparent;
+    border: 2px solid aqua;
+    color: white;
+}
+
+
+.true{
+padding: 15px 50px;
+border: none;
+font-family: "Bricolage Grotesque";
+font-weight: 600;
+margin-right: 50px;
+font-size: 17px;
+color: #221e42;
+background-color: #00ff4c;
+border-radius: 15px;
+transition: border 0.5s ease-in-out, background-color 0.4s ease-in-out, color 0.5s ease-in-out;
+}
+
+.true:hover{
+background-color: transparent;
+border: 2px solid #00ff4c;
+color: white;
+}
+
+.false{
+padding: 15px 50px;
+border: none;
+font-family: "Bricolage Grotesque";
+font-weight: 600;
+font-size: 17px;
+color: #221e42;
+background-color: #ff0000;
+border-radius: 15px;
+transition: border 0.5s ease-in-out, background-color 0.4s ease-in-out, color 0.5s ease-in-out;
+}
+
+.false:hover{
+background-color: transparent;
+border: 2px solid #ff0000;
+color: white;
+}
+
+p{
+font-family: "Bricolage Grotesque";
+color: #221e42;
+padding: 10px 20px;
+border-radius: 3px;
+margin-top: 10px;
+margin-bottom: 10px;
+text-align: center;
+}
+
+
+.clear-container{
+    opacity: 0;
+    margin-top: 20px;
+}
+
+
+@media screen and (max-width: 1257px) { 
+
+    h1{
+        font-size: 40px;
+    }
+
+}
+
+@media screen and (max-width: 1123px) { 
+
+    h1{
+        font-size: 30px;
+    }
+
+}
+
+
+@media screen and (max-width: 994px) { 
+
+    h1{
+        font-size: 26px;
+    }
+
+}
+
+@media screen and (max-width: 941px) { 
+
+    h1{
+        font-size: 23px;
+        margin-bottom: 30px;
+    }
+
+    input{
+        /* width: 50%; */
+        padding: 15px 60px;
+    }
+
+    .list-container{
+        padding:80px 20px 30px 20px;
+    }
+
+}
+
+@media screen and (max-width: 902px) { 
+
+    h1{
+        font-size: 20px;
+    }
+
+}
+
+@media screen and (max-width: 863px) { 
+
+    h1{
+        font-size: 17px;
+    }
+
+}
+
+@media screen and (max-width: 823px) { 
+
+    h1{
+        font-size: 16px;
+    }
+
+}
+
+@media screen and (max-width: 770px) { 
+
+    h1{
+        font-size: 15px;
+    }
+    .list-container{
+        padding:80px 20px 20px 20px;
+        margin: 120px 100px;
+    }
+    #searchBtn{
+        width: 40%;
+        font-size: 15px;
+        padding: 15px 30px;
+    }
+
+    .true{
+        /* width: 40%; */
+        font-size: 15px;
+        padding: 15px 30px;
+    }
+
+    .false{
+        /* width: 40%; */
+        font-size: 15px;
+        padding: 15px 30px;
+    }
+
+}
+
+
+@media screen and (max-width: 645px) { 
+
+    h1{
+        font-size: 15px;
+    }
+
+    input{
+        padding: 15px 35px;
+        margin-bottom: 20px;
+    
+    }
+    .list-container{
+        padding:80px 20px 20px 20px;
+        margin: 150px 50px;
+    }
+
+    #searchBtn{
+        width: 35%;
+        font-size: 12.4px;
+        padding: 10px 20px;
+    }
+
+}
+
+
+@media screen and (max-width: 495px) { 
+
+    h1{
+        font-size: 15px;
+    }
+
+    input{
+        padding: 15px 35px;
+        margin-bottom: 10px;
+    
+    }
+    .list-container{
+        padding:80px 20px 20px 20px;
+        margin: 150px 50px;
+    }
+
+    #searchBtn{
+        width: 40%;
+        font-size: 13px;
+        padding: 5px 7px;
+        border-radius: 4px;
+    }
+
+}
+
+
+@media screen and (max-width: 383px) { 
+
+    h1{
+        font-size: 15px;
+    }
+
+    input{
+        padding: 15px 35px;
+        margin-bottom: 10px;
+    
+    }
+    .list-container{
+        padding:80px 20px 20px 20px;
+        margin: 100px 20px;
+    }
+
+    #searchBtn{
+        width: 40%;
+        font-size: 13px;
+        padding: 5px 7px;
+        border-radius: 4px;
+    }
+
+}
